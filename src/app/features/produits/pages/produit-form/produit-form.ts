@@ -57,17 +57,19 @@ export class ProduitForm {
  
     const payload: ProduitPayload = this.form.getRawValue();
  
-    if (this.id === null) {
-      this.service.ajouter(payload);
-    } else {
-      const ok = this.service.modifier(this.id, payload);
-      if (!ok) {
-        this.erreur = 'Le produit n’existe plus.';
-        return;
-      }
-    }
- 
-    this.router.navigate(['/produits']);
+    const requete = this.id === null
+      ? this.service.ajouter(payload)
+      : this.service.modifier(this.id, payload);
+
+    requete.subscribe({
+      next: () => {
+        this.router.navigate(['/produits']);
+      },
+      error: erreur => {
+        console.error('Erreur lors de l’enregistrement du produit :', erreur);
+        this.erreur = 'Une erreur est survenue lors de l’enregistrement du produit.';
+      },
+    });
   }
 
 }

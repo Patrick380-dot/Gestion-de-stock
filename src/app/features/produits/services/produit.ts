@@ -29,12 +29,15 @@ export class ProduitService {
         //return this.listeProduits.find(p => p.id === id);
     }
 
-    ajouter(payload: ProduitPayload) { }
-
-    modifier(id: string, payload: ProduitPayload): boolean {
-        return true;
+    ajouter(payload: ProduitPayload) {
+        return this.httpClient.post<Produit>(`${this.apiUrl}/produits`, payload);
     }
 
-    supprimer(id: string): void {
+    modifier(id: string, payload: ProduitPayload) {
+        return this.httpClient.put<Produit>(`${this.apiUrl}/produits/${id}`, payload);
+    }
+
+    supprimer(id: string) {
+        return this.httpClient.delete<void>(`${this.apiUrl}/produits/${id}`);
     }
 }

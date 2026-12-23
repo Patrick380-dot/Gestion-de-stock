@@ -34,7 +34,14 @@ export class ListeProduits implements OnInit {
  
   supprimer(id: string, nom: string): void {
     if (confirm(`Voulez-vous supprimer « ${nom} » ?`)) {
-      this.service.supprimer(id);
+      this.service.supprimer(id).subscribe({
+        next: () => {
+          this.produits.update(produits => produits.filter(produit => produit.id !== id));
+        },
+        error: erreur => {
+          console.error('Erreur lors de la suppression du produit :', erreur);
+        },
+      });
     }
   }
  
