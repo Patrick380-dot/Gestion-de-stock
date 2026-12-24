@@ -53,7 +53,6 @@ export class ListeProduits implements OnInit {
     this.service.obtenirListesProduits().subscribe(
       (produits) => {
         this.produits.set(produits);
-        console.log('Liste des produits dans liste produits :', this.produits());
       }
     );
    } 

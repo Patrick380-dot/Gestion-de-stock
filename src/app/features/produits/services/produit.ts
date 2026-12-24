@@ -10,15 +10,6 @@ export class ProduitService {
     private httpClient = inject(HttpClient);
     public listeProduits: Produit[] = [];
 
-    // obtenirListesProduits(): Produit[] {
-    //     this.httpClient.get<Produit[]>(`${this.apiUrl}/produits`).subscribe(
-    //         (produits) => {
-    //             this.listeProduits = produits;
-    //             console.log('Liste des produits récupérée avec succès dans service :', this.listeProduits);
-    //         }
-    //     );
-    //     return this.listeProduits;
-    // }
 
     obtenirListesProduits()  {
        return this.httpClient.get<Produit[]>(`${this.apiUrl}/produits`);

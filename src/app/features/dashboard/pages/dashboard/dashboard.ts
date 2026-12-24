@@ -34,7 +34,6 @@ export class Dashboard implements OnInit {
     this.produitService.obtenirListesProduits().subscribe(
       (produits) => {
         this.produits.set(produits);
-        console.log('Liste des produits dans liste produits :', this.produits());
       }
     );
    } 

@@ -26,7 +26,6 @@ export class DetailsProduit {
     this.service.obtenirParId(id || '').subscribe(
       (produit) => {
         this.produit.set(produit);
-        console.log('Produit obtenu par ID :', this.produit);
       }
     );
   }
